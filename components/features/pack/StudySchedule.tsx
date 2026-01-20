@@ -1,7 +1,7 @@
 import React from "react";
 import { Card } from "../../ui/Card";
 import { Pack } from "../../../lib/types";
-import { buildStudySchedule } from "../../../lib/schedule";
+import { buildMarathonPlan } from "../../../lib/schedule";
 
 interface StudyScheduleProps {
     pack: Pack;
@@ -9,7 +9,7 @@ interface StudyScheduleProps {
 
 export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
     const schedule = pack.examDate
-        ? buildStudySchedule(pack.blueprint, pack.examDate)
+        ? buildMarathonPlan(pack.blueprint, pack.examDate)
         : [];
 
     return (
@@ -56,7 +56,7 @@ export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
                     ) : (
                         <div className="grid gap-3">
                             {schedule.map((day) => (
-                                <Card key={day.date} padding="sm" className="flex flex-col gap-2 bg-white/5 border-white/10">
+                                <Card key={day.date} padding="sm" className="flex flex-col gap-3 bg-white/5 border-white/10">
                                     <div className="text-sm font-semibold text-slate-300">{day.date}</div>
                                     <div className="flex flex-wrap gap-2">
                                         {day.topics.map((topic) => (
@@ -68,6 +68,25 @@ export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
                                             </span>
                                         ))}
                                     </div>
+                                    {day.checkpoints.length ? (
+                                        <div className="flex flex-wrap gap-2">
+                                            {day.checkpoints.map((checkpoint) => {
+                                                const tone = checkpoint.kind === "quiz"
+                                                    ? "bg-amber-500/15 text-amber-200 border-amber-500/30"
+                                                    : checkpoint.kind === "remediation"
+                                                        ? "bg-rose-500/15 text-rose-200 border-rose-500/30"
+                                                        : "bg-indigo-500/15 text-indigo-200 border-indigo-500/30";
+                                                return (
+                                                    <span
+                                                        key={checkpoint.id}
+                                                        className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wide ${tone}`}
+                                                    >
+                                                        {checkpoint.label}
+                                                    </span>
+                                                );
+                                            })}
+                                        </div>
+                                    ) : null}
                                 </Card>
                             ))}
                         </div>

@@ -34,3 +34,49 @@ export function buildStudySchedule(blueprint: Blueprint, examDate: string) {
 
   return schedule;
 }
+
+type MarathonCheckpoint = {
+  id: string;
+  label: string;
+  kind: "review" | "quiz" | "remediation";
+  topicIds: string[];
+};
+
+type MarathonDay = {
+  date: string;
+  topics: Array<{ id: string; title: string }>;
+  checkpoints: MarathonCheckpoint[];
+};
+
+export function buildMarathonPlan(blueprint: Blueprint, examDate: string): MarathonDay[] {
+  const schedule = buildStudySchedule(blueprint, examDate);
+
+  return schedule.map((day) => {
+    const topicIds = day.topics.map((topic) => topic.id);
+    const checkpoints: MarathonCheckpoint[] = [
+      {
+        id: `${day.date}-review`,
+        label: "Review focus",
+        kind: "review",
+        topicIds
+      },
+      {
+        id: `${day.date}-quiz`,
+        label: "Checkpoint quiz",
+        kind: "quiz",
+        topicIds
+      },
+      {
+        id: `${day.date}-remediation`,
+        label: "Remediation loop",
+        kind: "remediation",
+        topicIds
+      }
+    ];
+
+    return {
+      ...day,
+      checkpoints
+    };
+  });
+}
