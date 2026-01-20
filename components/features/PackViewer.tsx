@@ -9,8 +9,9 @@ import { Badge } from "../ui/Badge";
 import { ExamView } from "./pack/ExamView";
 import { StudySchedule } from "./pack/StudySchedule";
 import { CoachView } from "./pack/CoachView";
+import { EvidenceMap } from "./pack/EvidenceMap";
 
-type ViewMode = "exam" | "schedule" | "coach";
+type ViewMode = "exam" | "schedule" | "coach" | "evidence";
 
 interface PackViewerProps {
     pack: Pack;
@@ -81,7 +82,7 @@ export const PackViewer: React.FC<PackViewerProps> = ({
                 </div>
 
                 <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
-                    {(["schedule", "exam", "coach"] as ViewMode[]).map((mode) => (
+                    {(["schedule", "evidence", "exam", "coach"] as ViewMode[]).map((mode) => (
                         <button
                             key={mode}
                             onClick={() => setView(mode)}
@@ -132,6 +133,10 @@ export const PackViewer: React.FC<PackViewerProps> = ({
             <div className="min-h-[600px]">
                 {view === "schedule" && (
                     <StudySchedule pack={pack} />
+                )}
+
+                {view === "evidence" && (
+                    <EvidenceMap notes={pack.notes} />
                 )}
 
                 {view === "exam" && (
