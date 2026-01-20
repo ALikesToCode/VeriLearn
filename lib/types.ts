@@ -61,6 +61,18 @@ export type NoteSection = {
   timestamps: string[];
 };
 
+export type EvidenceStatus = "supported" | "needs_review";
+
+export type EvidenceItem = {
+  id: string;
+  sectionHeading: string;
+  bullets: string[];
+  timestamps: string[];
+  citations: Citation[];
+  visuals: VisualReference[];
+  verification: EvidenceStatus;
+};
+
 export type NoteDocument = {
   lectureId: string;
   lectureTitle: string;
