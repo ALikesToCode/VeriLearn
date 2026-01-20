@@ -27,3 +27,5 @@ coverage/
 .env.production
 .env.development
 data/
+
+.worktrees/
