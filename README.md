@@ -26,9 +26,12 @@ npm run dev:turbo
 - Optional Gemini video understanding fallback when transcripts are missing
 - Gemini Pro for notes + questions
 - Gemini Flash for verification gates
+- Evidence Map tab with claim → timestamp → visual evidence chain per lecture
+- Diagram reasoning callouts for key visuals (optional)
 - Mock exam with grading + remediation links
 - Remediation plans grouped by weak topics
 - Mastery tracking with spaced repetition cadence + adaptive practice sets
+- Marathon checkpoints in the study schedule (review → quiz → remediation)
 - Exports: PDF + HTML + Anki CSV/TSV
 - Shareable pack pages (`/pack/:packId`) and export buttons in the pack viewer
 - Saved pack list + delete

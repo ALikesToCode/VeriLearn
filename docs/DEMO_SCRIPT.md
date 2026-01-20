@@ -8,19 +8,23 @@
 - Paste a known playlist and click "Generate Exam Pack".
 - Call out live progress updates and current lecture tracking.
 
-## 1:00 - 1:40 (Evidence-backed content)
-- Open the pack and show:
-  - Blueprint weights.
-  - Notes with timestamp citations and visuals.
-  - Question bank with evidence links.
-  - File Search grounding (if vault docs uploaded).
+## 1:00 - 1:40 (Evidence Map)
+- Open the pack and switch to the **Evidence Map** tab.
+- Call out the timeline rail and claim cards:
+  - Each claim is anchored to timestamps.
+  - Visual keyframes appear next to evidence.
+  - Verification badge shows support status.
 
-## 1:40 - 2:20 (Mock exam + remediation)
-- Start the timed mock exam, answer two questions.
-- Show grading with citations.
-- Click "Generate remediation" to show a focused plan.
+## 1:40 - 2:05 (Diagram reasoning)
+- Open an evidence card with a visual.
+- Explain how the model describes the diagram + why it matters.
 
-## 2:20 - 2:50 (Exports + share)
+## 2:05 - 2:35 (Marathon plan + remediation)
+- Switch to the **Schedule** tab and highlight checkpoint badges.
+- Start the mock exam, answer two questions.
+- Show grading with citations and the remediation plan.
+
+## 2:35 - 2:50 (Exports + share)
 - Download PDF + HTML + Anki.
 - Copy share link and open `/pack/:id`.
 
