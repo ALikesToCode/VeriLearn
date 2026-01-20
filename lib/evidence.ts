@@ -6,6 +6,13 @@ export function extractInlineImage(visual: { url: string }) {
   return { mimeType: match[1], data: match[2] };
 }
 
+export function attachEvidenceToNote(note: NoteDocument) {
+  return {
+    ...note,
+    evidence: buildEvidenceItems(note)
+  };
+}
+
 export function buildEvidenceItems(note: NoteDocument): EvidenceItem[] {
   const noteCitations = note.citations ?? [];
   const noteVisuals = note.visuals ?? [];

@@ -85,6 +85,7 @@ export type NoteDocument = {
   verified: boolean;
   verificationNotes?: string[];
   visuals?: VisualReference[];
+  evidence?: EvidenceItem[];
 };
 
 export type QuestionOption = {

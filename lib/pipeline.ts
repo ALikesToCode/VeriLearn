@@ -35,6 +35,7 @@ import { buildVisualReferences } from "./storyboard";
 import { buildVaultContext } from "./vaultSearch";
 import { createFileSearchStore, uploadVaultDocsToStore } from "./fileSearchStore";
 import { buildVideoTranscriptFromUnderstanding } from "./videoUnderstanding";
+import { buildEvidenceItems } from "./evidence";
 import { GeneratePackOptions, JobStatus, Pack, TranscriptSegment, VaultDoc } from "./types";
 
 export type PipelineInputs = {
@@ -395,7 +396,11 @@ export async function runPackPipeline(jobId: string, inputs: PipelineInputs) {
         } catch {
           visuals = [];
         }
-        notes.push({ ...verified, visuals });
+        const evidence = buildEvidenceItems({ ...verified, visuals });
+        if (process.env.ENABLE_DIAGRAM_INSIGHTS === "1") {
+          // Placeholder for diagram reasoning enrichment (kept optional for cost control).
+        }
+        notes.push({ ...verified, visuals, evidence });
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown error";
         jobErrors = [...jobErrors, `Lecture ${lecture.title} failed: ${message}`];
@@ -413,7 +418,8 @@ export async function runPackPipeline(jobId: string, inputs: PipelineInputs) {
           keyTakeaways: [],
           citations: [],
           verified: false,
-          verificationNotes: [message]
+          verificationNotes: [message],
+          evidence: []
         });
       }
 
