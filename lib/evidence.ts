@@ -1,5 +1,11 @@
 import { EvidenceItem, NoteDocument } from "./types";
 
+export function extractInlineImage(visual: { url: string }) {
+  const match = /^data:([^;]+);base64,(.+)$/.exec(visual.url);
+  if (!match) return null;
+  return { mimeType: match[1], data: match[2] };
+}
+
 export function buildEvidenceItems(note: NoteDocument): EvidenceItem[] {
   const noteCitations = note.citations ?? [];
   const noteVisuals = note.visuals ?? [];
