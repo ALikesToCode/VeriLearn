@@ -101,7 +101,7 @@ export const CoachView: React.FC<CoachViewProps> = ({
                 {messages.length === 0 && (
                     <div className="text-center py-20 opacity-50">
                         <div className="text-4xl mb-4">💬</div>
-                        <h3 className="font-serif text-xl text-slate-300">I'm your AI Coach</h3>
+                        <h3 className="font-serif text-xl text-slate-300">I&apos;m your AI Coach</h3>
                         <p className="text-slate-500">Ask me anything about your lectures.</p>
                     </div>
                 )}
