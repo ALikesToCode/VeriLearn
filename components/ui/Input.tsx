@@ -10,48 +10,27 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     error?: string;
 }
 
-const baseInputStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "12px 16px",
-    borderRadius: "var(--radius)",
-    border: "1px solid rgba(255, 255, 255, 0.1)", // Light border for dark theme
-    backgroundColor: "rgba(0, 0, 0, 0.2)", // Dark semi-transparent
-    fontSize: "1rem",
-    color: "#fff", // White text
-    transition: "border-color 0.2s, box-shadow 0.2s, background-color 0.2s",
-    outline: "none",
-    fontFamily: "var(--font-sans)",
-};
-
-const focusStyle = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    e.target.style.borderColor = "var(--primary)";
-    e.target.style.backgroundColor = "rgba(0, 0, 0, 0.4)";
-    e.target.style.boxShadow = "0 0 0 3px rgba(251, 191, 36, 0.15)";
-};
-
-const blurStyle = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>, hasError: boolean) => {
-    e.target.style.borderColor = hasError ? "var(--error)" : "rgba(255, 255, 255, 0.1)";
-    e.target.style.backgroundColor = "rgba(0, 0, 0, 0.2)";
-    e.target.style.boxShadow = "none";
-};
-
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-    ({ label, error, style, ...props }, ref) => {
+    ({ label, error, className = "", ...props }, ref) => {
         return (
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px", width: "100%" }}>
+            <div className="flex flex-col gap-2 w-full">
                 {label && (
-                    <label style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--ink)" }}>
+                    <label className="text-sm font-semibold text-slate-200">
                         {label}
                     </label>
                 )}
                 <input
                     ref={ref}
-                    style={{ ...baseInputStyle, borderColor: error ? "var(--error)" : "var(--border)", ...style }}
-                    onFocus={focusStyle}
-                    onBlur={(e) => blurStyle(e, !!error)}
+                    className={`
+                        w-full px-4 py-3 rounded-xl bg-slate-900/50 border 
+                        text-white placeholder-slate-500 font-sans text-base outline-none transition-all duration-200
+                        hover:bg-slate-900/70 focus:bg-slate-800 focus:ring-2 focus:ring-amber-500/20
+                        ${error ? "border-red-500 focus:border-red-500" : "border-white/10 focus:border-amber-400"}
+                        ${className}
+                    `}
                     {...props}
                 />
-                {error && <span style={{ fontSize: "0.85rem", color: "var(--error)" }}>{error}</span>}
+                {error && <span className="text-xs text-red-400">{error}</span>}
             </div>
         );
     }
@@ -60,28 +39,26 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = "Input";
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-    ({ label, error, style, ...props }, ref) => {
+    ({ label, error, className = "", ...props }, ref) => {
         return (
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px", width: "100%" }}>
+            <div className="flex flex-col gap-2 w-full">
                 {label && (
-                    <label style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--ink)" }}>
+                    <label className="text-sm font-semibold text-slate-200">
                         {label}
                     </label>
                 )}
                 <textarea
                     ref={ref}
-                    style={{
-                        ...baseInputStyle,
-                        minHeight: "120px",
-                        resize: "vertical",
-                        borderColor: error ? "var(--error)" : "var(--border)",
-                        ...style
-                    }}
-                    onFocus={focusStyle}
-                    onBlur={(e) => blurStyle(e, !!error)}
+                    className={`
+                        w-full px-4 py-3 rounded-xl bg-slate-900/50 border min-h-[120px] resize-y
+                        text-white placeholder-slate-500 font-sans text-base outline-none transition-all duration-200
+                        hover:bg-slate-900/70 focus:bg-slate-800 focus:ring-2 focus:ring-amber-500/20
+                        ${error ? "border-red-500 focus:border-red-500" : "border-white/10 focus:border-amber-400"}
+                        ${className}
+                    `}
                     {...props}
                 />
-                {error && <span style={{ fontSize: "0.85rem", color: "var(--error)" }}>{error}</span>}
+                {error && <span className="text-xs text-red-400">{error}</span>}
             </div>
         );
     }

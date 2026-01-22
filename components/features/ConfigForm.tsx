@@ -87,7 +87,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
     onGenerate, isSubmitting, error
 }) => {
     return (
-        <Card variant="glass" className="w-full max-w-5xl mx-auto relative z-20">
+        <Card variant="glass" className="w-full max-w-4xl mx-auto relative z-20">
             <div className="grid gap-6">
 
                 {/* Main Input */}

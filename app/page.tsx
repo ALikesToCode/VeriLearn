@@ -16,6 +16,8 @@ import { ConfigForm } from "../components/features/ConfigForm";
 import { JobProgress } from "../components/features/JobProgress";
 import { PackViewer } from "../components/features/PackViewer";
 import { PackList } from "../components/features/PackList";
+import { Sidebar } from "../components/layout/Sidebar";
+import { Button } from "../components/ui/Button";
 
 const DEFAULT_INPUT = "https://youtube.com/playlist?list=PL123_VERILEARN";
 const DEFAULT_PRO_MODEL = "gemini-3-pro-preview";
@@ -519,6 +521,26 @@ export default function Home() {
     }
   };
 
+  const handleAnswerCheck = useCallback((questionId: string) => {
+    // Logic to be implemented or restored if found.
+    // Assuming answer is already in state via setExamAnswers
+    console.log("Answer checked for question:", questionId);
+  }, []);
+
+  const handleRemediation = useCallback(() => {
+    console.log("Remediation requested");
+  }, []);
+
+  const handleCoachSend = useCallback((message: string) => {
+    // Placeholder for coach interaction
+    console.log("Coach message:", message);
+    setCoachMessages(prev => [...prev, { role: "user", content: message }, { role: "assistant", content: "I'm a placeholder coach." }]);
+  }, []);
+
+  const downloadPdf = useCallback(() => {
+    console.log("Download PDF requested");
+  }, []);
+
   // --- Render ---
 
   if (viewMode === "landing") {
@@ -534,79 +556,48 @@ export default function Home() {
 
   // Dashboard View
   return (
-    <main className="h-screen w-full flex overflow-hidden bg-[#0f172a] text-slate-200">
+    <main className="h-screen w-full flex overflow-hidden bg-[#020617] text-slate-200 selection:bg-amber-500/30 selection:text-amber-200">
 
-      {/* Sidebar */}
-      {/* Sidebar */}
-      <aside className="w-64 border-r border-white/5 bg-slate-900/40 backdrop-blur-xl flex flex-col z-50">
-        <div className="p-8">
-          <h1 className="text-2xl font-serif text-white tracking-tight">
-            VeriLearn <span className="text-amber-400">.</span>
-          </h1>
-        </div>
-
-        <nav className="flex-1 px-4 space-y-2">
-          <button
-            onClick={() => { setPack(null); setJob(null); setDashboardTab("create"); }}
-            className={`w-full text-left px-5 py-3.5 rounded-xl transition-all font-medium flex items-center gap-3 relative overflow-hidden group
-                ${!pack && !job && dashboardTab === "create"
-                ? "bg-white/5 text-amber-50 shadow-[0_0_20px_-5px_rgba(251,191,36,0.1)] border border-white/10"
-                : "text-slate-400 hover:text-white hover:bg-white/5"}`}
-          >
-            {(!pack && !job && dashboardTab === "create") && (
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400 shadow-[0_0_10px_2px_rgba(251,191,36,0.5)]" />
-            )}
-            <span className="relative z-10">Create Pack</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setPack(null);
-              setJob(null);
-              setDashboardTab("library");
-              loadPacks();
-            }}
-            className={`w-full text-left px-5 py-3.5 rounded-xl transition-all font-medium flex items-center gap-3 relative overflow-hidden group
-              ${!pack && !job && dashboardTab === "library"
-                ? "bg-white/5 text-amber-50 shadow-[0_0_20px_-5px_rgba(251,191,36,0.1)] border border-white/10"
-                : "text-slate-400 hover:text-white hover:bg-white/5"}`}
-          >
-            {(!pack && !job && dashboardTab === "library") && (
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400 shadow-[0_0_10px_2px_rgba(251,191,36,0.5)]" />
-            )}
-            <span className="relative z-10">My Library</span>
-          </button>
-        </nav>
-
-        <div className="p-4 border-t border-white/5 bg-black/20">
-          <div className="flex items-center gap-3">
-            <div className={`w-2 h-2 rounded-full ${geminiApiKey ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]" : "bg-slate-600"}`} />
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-              {geminiApiKey ? "System Online" : "Configuration Required"}
-            </span>
-          </div>
-        </div>
-      </aside>
+      {/* Sidebar - Refactored */}
+      <Sidebar
+        pack={pack}
+        job={job}
+        dashboardTab={dashboardTab}
+        setPack={setPack}
+        setJob={setJob}
+        setDashboardTab={setDashboardTab}
+        loadPacks={loadPacks}
+        geminiApiKey={geminiApiKey}
+      />
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col h-full overflow-hidden relative">
-        <header className="h-16 border-b border-white/10 flex items-center justify-between px-8 bg-slate-900/50 backdrop-blur-md z-10 shrink-0">
-          <h2 className="text-lg font-medium text-white">
-            {pack ? (pack.blueprint.title || "Viewing Pack") : (
-              job ? "Generating Pack..." : (
-                dashboardTab === "create" ? "Flash Configuration" : "Pack Library"
-              )
-            )}
-          </h2>
+
+        {/* Ambient Background Effect */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none" />
+
+        <header className="h-20 flex items-center justify-between px-8 z-10 shrink-0">
+          <div>
+            <h2 className="text-xl font-medium text-white tracking-tight">
+              {pack ? (pack.blueprint.title || "Viewing Pack") : (
+                job ? "Generating Pack..." : (
+                  dashboardTab === "create" ? "Flash Configuration" : "Pack Library"
+                )
+              )}
+            </h2>
+            <p className="text-sm text-slate-400">
+              {pack ? "Review and practice" : job ? "Please wait..." : "Manage your exam preparations"}
+            </p>
+          </div>
           {pack && (
-            <button onClick={resetPackView} className="text-sm text-slate-400 hover:text-white transition-colors">
+            <Button variant="secondary" size="sm" onClick={resetPackView} className="!border-white/10 !text-slate-400 hover:!text-white">
               Close Viewer
-            </button>
+            </Button>
           )}
         </header>
 
-        <div className="flex-1 overflow-y-auto p-6 md:p-8 scroll-smooth">
-          <div className="max-w-5xl mx-auto pb-20">
+        <div className="flex-1 overflow-y-auto px-6 md:px-10 pb-20 scroll-smooth custom-scrollbar relative z-10">
+          <div className="max-w-6xl mx-auto py-6">
 
             {/* CONTENT AREA */}
             {pack ? (
@@ -640,48 +631,52 @@ export default function Home() {
             ) : job ? (
               <JobProgress job={job} />
             ) : dashboardTab === "create" ? (
-              <ConfigForm
-                input={input} setInput={setInput}
-                examSize={examSize} setExamSize={setExamSize}
-                language={language} setLanguage={setLanguage}
-                examDate={examDate} setExamDate={setExamDate}
-                geminiApiKey={geminiApiKey} setGeminiApiKey={setGeminiApiKey}
-                youtubeApiKey={youtubeApiKey} setYoutubeApiKey={setYoutubeApiKey}
-                proModel={proModel} setProModel={setProModel}
-                flashModel={flashModel} setFlashModel={setFlashModel}
-                resumeJobId={resumeJobId} setResumeJobId={setResumeJobId}
-                researchSources={researchSources} setResearchSources={setResearchSources}
-                includeResearch={includeResearch} setIncludeResearch={setIncludeResearch}
-                researchApiKey={researchApiKey} setResearchApiKey={setResearchApiKey}
-                researchQuery={researchQuery} setResearchQuery={setResearchQuery}
-                useDeepResearch={useDeepResearch} setUseDeepResearch={setUseDeepResearch}
-                useVideoUnderstanding={useVideoUnderstanding} setUseVideoUnderstanding={setUseVideoUnderstanding}
-                useFileSearch={useFileSearch} setUseFileSearch={setUseFileSearch}
-                useCodeExecution={useCodeExecution} setUseCodeExecution={setUseCodeExecution}
-                useInteractions={useInteractions} setUseInteractions={setUseInteractions}
-                vaultNotes={vaultNotes} setVaultNotes={setVaultNotes}
-                vaultFiles={vaultFiles} setVaultFiles={setVaultFiles}
-                vaultDocs={vaultDocs}
-                onVaultUpload={handleVaultUpload}
-                vaultUploadBusy={vaultUploadBusy}
-                browserUseApiKey={browserUseApiKey} setBrowserUseApiKey={setBrowserUseApiKey}
-                onGenerate={handleGenerate}
-                isSubmitting={isSubmitting}
-                error={error}
-              />
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <ConfigForm
+                  input={input} setInput={setInput}
+                  examSize={examSize} setExamSize={setExamSize}
+                  language={language} setLanguage={setLanguage}
+                  examDate={examDate} setExamDate={setExamDate}
+                  geminiApiKey={geminiApiKey} setGeminiApiKey={setGeminiApiKey}
+                  youtubeApiKey={youtubeApiKey} setYoutubeApiKey={setYoutubeApiKey}
+                  proModel={proModel} setProModel={setProModel}
+                  flashModel={flashModel} setFlashModel={setFlashModel}
+                  resumeJobId={resumeJobId} setResumeJobId={setResumeJobId}
+                  researchSources={researchSources} setResearchSources={setResearchSources}
+                  includeResearch={includeResearch} setIncludeResearch={setIncludeResearch}
+                  researchApiKey={researchApiKey} setResearchApiKey={setResearchApiKey}
+                  researchQuery={researchQuery} setResearchQuery={setResearchQuery}
+                  useDeepResearch={useDeepResearch} setUseDeepResearch={setUseDeepResearch}
+                  useVideoUnderstanding={useVideoUnderstanding} setUseVideoUnderstanding={setUseVideoUnderstanding}
+                  useFileSearch={useFileSearch} setUseFileSearch={setUseFileSearch}
+                  useCodeExecution={useCodeExecution} setUseCodeExecution={setUseCodeExecution}
+                  useInteractions={useInteractions} setUseInteractions={setUseInteractions}
+                  vaultNotes={vaultNotes} setVaultNotes={setVaultNotes}
+                  vaultFiles={vaultFiles} setVaultFiles={setVaultFiles}
+                  vaultDocs={vaultDocs}
+                  onVaultUpload={handleVaultUpload}
+                  vaultUploadBusy={vaultUploadBusy}
+                  browserUseApiKey={browserUseApiKey} setBrowserUseApiKey={setBrowserUseApiKey}
+                  onGenerate={handleGenerate}
+                  isSubmitting={isSubmitting}
+                  error={error}
+                />
+              </div>
             ) : (
-              <PackList
-                packs={packList}
-                isLoading={packListLoading}
-                onOpen={handleOpenPack}
-                onDelete={handleDeletePack}
-                onRefresh={loadPacks}
-              />
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <PackList
+                  packs={packList}
+                  isLoading={packListLoading}
+                  onOpen={handleOpenPack}
+                  onDelete={handleDeletePack}
+                  onRefresh={loadPacks}
+                />
+              </div>
             )}
 
           </div>
         </div>
-      </div>
-    </main>
+      </div >
+    </main >
   );
 }
