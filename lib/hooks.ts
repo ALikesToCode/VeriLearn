@@ -6,17 +6,26 @@ export const useTypewriter = (text: string, speed = 50) => {
 
     useEffect(() => {
         let i = 0;
-        const timer = setInterval(() => {
-            if (i < text.length) {
-                setDisplayText((prev) => prev + text.charAt(i));
-                i++;
-            } else {
-                clearInterval(timer);
-                setIsComplete(true);
-            }
-        }, speed);
+        let timer: ReturnType<typeof setTimeout> | null = null;
 
-        return () => clearInterval(timer);
+        setDisplayText("");
+        setIsComplete(false);
+
+        const tick = () => {
+            i += 1;
+            setDisplayText(text.slice(0, i));
+            if (i >= text.length) {
+                setIsComplete(true);
+                return;
+            }
+            timer = setTimeout(tick, speed);
+        };
+
+        timer = setTimeout(tick, speed);
+
+        return () => {
+            if (timer) clearTimeout(timer);
+        };
     }, [text, speed]);
 
     return { displayText, isComplete };

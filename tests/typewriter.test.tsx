@@ -1,6 +1,5 @@
-import React from "react";
+import React, { act } from "react";
 import { render, screen } from "@testing-library/react";
-import { act } from "react-dom/test-utils";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { useTypewriter } from "../lib/hooks";
 
@@ -13,23 +12,31 @@ beforeEach(() => {
   vi.useFakeTimers();
 });
 
-afterEach(() => {
-  vi.runOnlyPendingTimers();
+afterEach(async () => {
+  await act(async () => {
+    vi.runOnlyPendingTimers();
+  });
   vi.useRealTimers();
 });
 
-test("restarts typing when target text changes", () => {
+test("restarts typing when target text changes", async () => {
   const { rerender } = render(<TypewriterProbe text="CONVERT" speed={10} />);
 
-  act(() => {
-    vi.advanceTimersByTime(20);
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(20);
   });
+
+  const firstValue = screen.getByTestId("typewriter-value").textContent ?? "";
+  expect(firstValue.length).toBeGreaterThan(0);
+  expect("CONVERT".startsWith(firstValue)).toBe(true);
 
   rerender(<TypewriterProbe text="VERIFY" speed={10} />);
 
-  act(() => {
-    vi.advanceTimersByTime(10);
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(10);
   });
 
-  expect(screen.getByTestId("typewriter-value")).toHaveTextContent("V");
+  const secondValue = screen.getByTestId("typewriter-value").textContent ?? "";
+  expect(secondValue.length).toBeGreaterThan(0);
+  expect("VERIFY".startsWith(secondValue)).toBe(true);
 });

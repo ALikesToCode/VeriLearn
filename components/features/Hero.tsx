@@ -20,7 +20,8 @@ const TelemetryItem: React.FC<{ label: string; value: string }> = ({ label, valu
 };
 
 export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
-    const { displayText } = useTypewriter("Convert lecture signals into verified exam missions.", 40);
+    const heroText = "Convert lecture signals into verified exam missions.";
+    const { displayText } = useTypewriter(heroText, 40);
 
     return (
         <section className="relative w-full max-w-6xl mx-auto px-6 py-16 lg:py-24 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
@@ -34,9 +35,18 @@ export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
                     Mission Ops Online
                 </div>
 
-                <h1 className="text-balance min-h-[3.3em]">
-                    {displayText}
-                    <span className="animate-pulse ml-1 text-teal-400">_</span>
+                <h1 className="relative text-balance min-h-[3.3em]" aria-label={heroText}>
+                    <span
+                        aria-hidden="true"
+                        data-testid="hero-headline-reserved"
+                        className="invisible block"
+                    >
+                        {heroText}
+                    </span>
+                    <span aria-hidden="true" className="absolute inset-0 w-full">
+                        {displayText}
+                        <span className="animate-pulse ml-1 text-teal-400">_</span>
+                    </span>
                 </h1>
 
                 <p className="max-w-xl text-balance">
