@@ -2,9 +2,15 @@ import React from "react";
 import { Card } from "../ui/Card";
 import { Badge } from "../ui/Badge";
 import { JobStatus } from "../../lib/types";
+import { useScrambleText } from "../../lib/hooks";
 
 interface JobProgressProps {
     job: JobStatus;
+}
+
+const StatValue: React.FC<{ value: string | number }> = ({ value }) => {
+    const display = useScrambleText(String(value), 40, 1500);
+    return <span>{display}</span>;
 }
 
 export const JobProgress: React.FC<JobProgressProps> = ({ job }) => {
@@ -36,7 +42,7 @@ export const JobProgress: React.FC<JobProgressProps> = ({ job }) => {
 
                 <div className="flex justify-between text-sm text-slate-400 font-medium">
                     <span>{job.step}</span>
-                    <span>{progress}%</span>
+                    <span className="font-mono">{progress}%</span>
                 </div>
                 {job.currentLecture ? (
                     <div className="text-xs text-slate-500">
@@ -47,11 +53,11 @@ export const JobProgress: React.FC<JobProgressProps> = ({ job }) => {
                 <div className="grid grid-cols-2 gap-4 mt-2">
                     <div className="p-3 bg-white/5 rounded-lg border border-white/10">
                         <div className="text-xs uppercase tracking-wide text-slate-400 font-bold">Signals Found</div>
-                        <div className="text-xl font-serif text-white">{job.totalLectures || 0}</div>
+                        <div className="text-xl font-serif text-white"><StatValue value={job.totalLectures || 0} /></div>
                     </div>
                     <div className="p-3 bg-white/5 rounded-lg border border-white/10">
                         <div className="text-xs uppercase tracking-wide text-slate-400 font-bold">Processed</div>
-                        <div className="text-xl font-serif text-white">{job.completedLectures || 0}</div>
+                        <div className="text-xl font-serif text-white"><StatValue value={job.completedLectures || 0} /></div>
                     </div>
                 </div>
 

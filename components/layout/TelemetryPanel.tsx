@@ -1,5 +1,6 @@
 import React from "react";
 import type { JobStatus, Pack } from "../../lib/types";
+import { useScrambleText } from "../../lib/hooks";
 
 interface TelemetryPanelProps {
   job: JobStatus | null;
@@ -13,6 +14,11 @@ interface TelemetryPanelProps {
   youtubeApiKey: string;
   includeResearch: boolean;
 }
+
+const TelemetryValue: React.FC<{ value: string | number; className?: string }> = ({ value, className = "text-white" }) => {
+  const display = useScrambleText(String(value), 30, 2000);
+  return <span className={`font-mono ${className}`}>{display}</span>;
+};
 
 export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
   job,
@@ -68,11 +74,11 @@ export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
           Payload
         </div>
         <div className="space-y-1 text-sm text-slate-300">
-          <div>Exam Size: <span className="text-white">{examSize}</span></div>
-          <div>Language: <span className="text-white">{language.toUpperCase()}</span></div>
+          <div>Exam Size: <TelemetryValue value={examSize} /></div>
+          <div>Language: <TelemetryValue value={language.toUpperCase()} /></div>
           <div>
             Exam Date:{" "}
-            <span className="text-white">{examDate ? examDate : "TBD"}</span>
+            <TelemetryValue value={examDate ? examDate : "TBD"} />
           </div>
         </div>
       </div>
@@ -82,11 +88,11 @@ export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
           Model Stack
         </div>
         <div className="space-y-2 text-xs text-slate-300">
-          <div className="rounded-xl border border-white/10 bg-black/20 px-3 py-2">
-            Pro: <span className="text-teal-200">{proModel}</span>
+          <div className="rounded-xl border border-white/10 bg-black/20 px-3 py-2 flex justify-between">
+            <span>Pro:</span> <span className="text-teal-200">{proModel}</span>
           </div>
-          <div className="rounded-xl border border-white/10 bg-black/20 px-3 py-2">
-            Flash: <span className="text-amber-200">{flashModel}</span>
+          <div className="rounded-xl border border-white/10 bg-black/20 px-3 py-2 flex justify-between">
+            <span>Flash:</span> <span className="text-amber-200">{flashModel}</span>
           </div>
         </div>
       </div>
@@ -97,24 +103,24 @@ export const TelemetryPanel: React.FC<TelemetryPanelProps> = ({
         </div>
         {pack ? (
           <div className="space-y-2 text-sm text-slate-300">
-            <div className="text-white">{pack.blueprint.title || "Exam Pack"}</div>
-            <div>Topics: <span className="text-white">{pack.blueprint.topics.length}</span></div>
-            <div>Questions: <span className="text-white">{pack.questions.length}</span></div>
+            <div className="text-white font-medium">{pack.blueprint.title || "Exam Pack"}</div>
+            <div>Topics: <TelemetryValue value={pack.blueprint.topics.length} /></div>
+            <div>Questions: <TelemetryValue value={pack.questions.length} /></div>
           </div>
         ) : job ? (
           <div className="space-y-2 text-sm text-slate-300">
-            <div>Status: <span className="text-white">{job.status}</span></div>
+            <div>Status: <span className="text-white uppercase">{job.status}</span></div>
             <div>Step: <span className="text-white">{job.step}</span></div>
-            <div className="h-2 overflow-hidden rounded-full bg-white/10">
+            <div className="h-2 overflow-hidden rounded-full bg-white/10 mt-2">
               <div
-                className="h-full bg-teal-400"
+                className="h-full bg-teal-400 transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="text-xs text-slate-500">{progress}%</div>
+            <div className="text-xs text-slate-500 font-mono text-right">{progress}%</div>
           </div>
         ) : (
-          <div className="text-sm text-slate-400">Idle. Awaiting signal.</div>
+          <div className="text-sm text-slate-400 italic">Idle. Awaiting signal.</div>
         )}
       </div>
     </aside>

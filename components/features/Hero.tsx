@@ -1,16 +1,32 @@
 import React from "react";
 import { Button } from "../ui/Button";
+import { useTypewriter, useScrambleText } from "../../lib/hooks";
 
 interface HeroProps {
     onStart: () => void;
     isLoading?: boolean;
 }
 
+const TelemetryItem: React.FC<{ label: string; value: string }> = ({ label, value }) => {
+    const scrambledValue = useScrambleText(value, 40, 2000);
+    return (
+        <div
+            className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
+        >
+            <span className="text-slate-300">{label}</span>
+            <span className="text-teal-200 font-mono">{scrambledValue}</span>
+        </div>
+    );
+};
+
 export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
+    const { displayText } = useTypewriter("Convert lecture signals into verified exam missions.", 40);
+
     return (
         <section className="relative w-full max-w-6xl mx-auto px-6 py-16 lg:py-24 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
-            <div className="absolute -left-16 top-24 h-56 w-56 rounded-full bg-teal-400/20 blur-[120px] pointer-events-none" />
-            <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-amber-400/20 blur-[140px] pointer-events-none" />
+            {/* Dynamic Background */}
+            <div className="absolute -left-16 top-24 h-56 w-56 rounded-full bg-teal-400/20 blur-[120px] pointer-events-none animate-pulse" />
+            <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-amber-400/20 blur-[140px] pointer-events-none animate-pulse delay-700" />
 
             <div className="relative z-10 space-y-8">
                 <div className="inline-flex items-center gap-3 rounded-full border border-teal-400/30 bg-teal-400/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-teal-200">
@@ -18,8 +34,9 @@ export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
                     Mission Ops Online
                 </div>
 
-                <h1 className="text-balance">
-                    Convert lecture signals into verified exam missions.
+                <h1 className="text-balance min-h-[3.3em]">
+                    {displayText}
+                    <span className="animate-pulse ml-1 text-teal-400">_</span>
                 </h1>
 
                 <p className="max-w-xl text-balance">
@@ -33,9 +50,10 @@ export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
                         onClick={onStart}
                         disabled={isLoading}
                         isLoading={isLoading}
-                        className="h-14 px-10 text-base uppercase tracking-[0.3em]"
+                        className="h-14 px-10 text-base uppercase tracking-[0.3em] group relative overflow-hidden"
                     >
-                        Initiate Launch
+                        <span className="relative z-10">Initiate Launch</span>
+                        <div className="absolute inset-0 bg-teal-300/20 translate-y-full transition-transform duration-300 group-hover:translate-y-0" />
                     </Button>
                     <Button
                         variant="secondary"
@@ -48,23 +66,25 @@ export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-3 text-xs uppercase tracking-[0.3em] text-slate-400">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 transition-colors cursor-default">
                         Signal Scan
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 transition-colors cursor-default">
                         Evidence Map
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 transition-colors cursor-default">
                         Training Deck
                     </div>
                 </div>
             </div>
 
             <div className="relative z-10">
-                <div className="rounded-3xl border border-teal-400/20 bg-slate-950/60 p-6 shadow-[0_0_40px_rgba(45,212,191,0.12)]">
+                <div className="rounded-3xl border border-teal-400/20 bg-slate-950/60 p-6 shadow-[0_0_40px_rgba(45,212,191,0.12)] backdrop-blur-sm">
                     <div className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-slate-400">
                         <span>Telemetry</span>
-                        <span className="text-teal-300">Live</span>
+                        <span className="text-teal-300 flex items-center gap-2">
+                            Live <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span></span>
+                        </span>
                     </div>
                     <div className="mt-6 grid gap-4">
                         {[
@@ -73,18 +93,12 @@ export const Hero: React.FC<HeroProps> = ({ onStart, isLoading }) => {
                             { label: "Exam Runtime", value: "Auto" },
                             { label: "Coach Loop", value: "Standby" }
                         ].map((item) => (
-                            <div
-                                key={item.label}
-                                className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
-                            >
-                                <span className="text-slate-300">{item.label}</span>
-                                <span className="text-teal-200">{item.value}</span>
-                            </div>
+                            <TelemetryItem key={item.label} label={item.label} value={item.value} />
                         ))}
                     </div>
                 </div>
 
-                <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full border border-amber-300/40 bg-amber-300/10 blur-[1px]" />
+                <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full border border-amber-300/40 bg-amber-300/10 blur-[1px] animate-spin-slow" />
             </div>
         </section>
     );
