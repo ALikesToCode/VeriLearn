@@ -87,46 +87,60 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
     onGenerate, isSubmitting, error
 }) => {
     return (
-        <Card variant="glass" className="w-full max-w-4xl mx-auto relative z-20">
-            <div className="grid gap-6">
+        <Card variant="glass" className="w-full max-w-5xl mx-auto relative z-20">
+            <div className="grid gap-8">
 
                 {/* Main Input */}
-                <div className="grid gap-2">
+                <div className="grid gap-3">
+                    <span className="text-xs uppercase tracking-[0.32em] text-teal-200/70">
+                        Signal Intake
+                    </span>
                     <Input
                         label="Lecture Playlist URL"
                         placeholder="https://youtube.com/playlist?list=..."
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        style={{ fontSize: "1.1rem", padding: "14px" }}
+                        className="text-lg"
                     />
                     <p className="text-sm text-slate-400">
-                        Paste a link to a YouTube playlist containing the course lectures.
+                        Paste a YouTube playlist to lock onto the lecture feed.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <Input
-                        label="Gemini API Key"
-                        type="password"
-                        placeholder="AIzaSy..."
-                        value={geminiApiKey}
-                        onChange={(e) => setGeminiApiKey(e.target.value)}
-                    />
-                    <Input
-                        label="YouTube Data API Key"
-                        type="password"
-                        placeholder="AIzaSy..."
-                        value={youtubeApiKey}
-                        onChange={(e) => setYoutubeApiKey(e.target.value)}
-                    />
+                <div className="grid gap-4 rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                    <div className="flex items-center justify-between">
+                        <span className="text-xs uppercase tracking-[0.32em] text-teal-200/70">
+                            Systems Link
+                        </span>
+                        <span className="text-[11px] text-slate-500">Required</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <Input
+                            label="Gemini API Key"
+                            type="password"
+                            placeholder="AIzaSy..."
+                            value={geminiApiKey}
+                            onChange={(e) => setGeminiApiKey(e.target.value)}
+                        />
+                        <Input
+                            label="YouTube Data API Key"
+                            type="password"
+                            placeholder="AIzaSy..."
+                            value={youtubeApiKey}
+                            onChange={(e) => setYoutubeApiKey(e.target.value)}
+                        />
+                    </div>
                 </div>
 
-                <details className="group">
-                    <summary className="cursor-pointer text-sm font-medium text-slate-400 mb-2 hover:text-amber-400 transition-colors list-none flex items-center gap-2">
-                        <span className="transform transition-transform group-open:rotate-90">►</span>
-                        Advanced Configuration
+                <details className="group rounded-2xl border border-white/10 bg-slate-950/60 px-5 py-4">
+                    <summary className="cursor-pointer text-sm font-medium text-slate-300 hover:text-teal-200 transition-colors list-none flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-2">
+                            <span className="transform transition-transform group-open:rotate-90">►</span>
+                            Payload Config
+                        </span>
+                        <span className="text-xs text-slate-500">Optional</span>
                     </summary>
-                    <div className="grid gap-4 pl-4 pt-2 border-l-2 border-white/10">
+                    <div className="grid gap-5 border-t border-white/5 pt-4 mt-4">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <Input
                                 label="Exam Size (Questions)"
@@ -139,7 +153,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                             <div className="flex flex-col gap-1.5 w-full">
                                 <label className="text-sm font-semibold text-white">Language</label>
                                 <select
-                                    className="w-full p-3 rounded-xl border border-white/10 bg-slate-800 text-base text-white focus:ring-2 focus:ring-amber-500 outline-none"
+                                    className="w-full p-3 rounded-xl border border-white/10 bg-slate-800 text-base text-white focus:ring-2 focus:ring-teal-400 outline-none"
                                     value={language}
                                     onChange={(e) => setLanguage(e.target.value)}
                                 >
@@ -185,7 +199,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                                     type="checkbox"
                                     checked={includeResearch}
                                     onChange={(e) => setIncludeResearch(e.target.checked)}
-                                    className="accent-amber-500 w-4 h-4"
+                                    className="accent-teal-400 w-4 h-4"
                                 />
                                 <span>Include research blueprint</span>
                             </label>
@@ -195,7 +209,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                                     checked={useDeepResearch}
                                     disabled={!includeResearch}
                                     onChange={(e) => setUseDeepResearch(e.target.checked)}
-                                    className="accent-amber-500 w-4 h-4"
+                                    className="accent-teal-400 w-4 h-4"
                                 />
                                 <span>Use Deep Research agent (Gemini)</span>
                             </label>
@@ -230,7 +244,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                                     type="checkbox"
                                     checked={useVideoUnderstanding}
                                     onChange={(e) => setUseVideoUnderstanding(e.target.checked)}
-                                    className="accent-amber-500 w-4 h-4"
+                                    className="accent-teal-400 w-4 h-4"
                                 />
                                 <span>Fallback to Gemini video understanding</span>
                             </label>
@@ -239,7 +253,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                                     type="checkbox"
                                     checked={useFileSearch}
                                     onChange={(e) => setUseFileSearch(e.target.checked)}
-                                    className="accent-amber-500 w-4 h-4"
+                                    className="accent-teal-400 w-4 h-4"
                                 />
                                 <span>Enable File Search grounding (Vault)</span>
                             </label>
@@ -248,7 +262,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                                     type="checkbox"
                                     checked={useCodeExecution}
                                     onChange={(e) => setUseCodeExecution(e.target.checked)}
-                                    className="accent-amber-500 w-4 h-4"
+                                    className="accent-teal-400 w-4 h-4"
                                 />
                                 <span>Enable Code Execution verification</span>
                             </label>
@@ -257,7 +271,7 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                                     type="checkbox"
                                     checked={useInteractions}
                                     onChange={(e) => setUseInteractions(e.target.checked)}
-                                    className="accent-amber-500 w-4 h-4"
+                                    className="accent-teal-400 w-4 h-4"
                                 />
                                 <span>Use Interactions API for structured output</span>
                             </label>
@@ -304,15 +318,18 @@ export const ConfigForm: React.FC<ConfigFormProps> = ({
                     </div>
                 </details>
 
-                {error && (
-                    <div className="p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm font-medium flex items-center gap-2">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                        {error}
-                    </div>
-                )}
-
-                <div className="flex justify-end pt-4">
-                    <Button size="lg" onClick={onGenerate} disabled={isSubmitting} isLoading={isSubmitting} style={{ minWidth: "200px" }}>
+                <div className="flex flex-col gap-4 border-t border-white/5 pt-5 md:flex-row md:items-center md:justify-between">
+                    {error ? (
+                        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-200 text-sm font-medium flex items-center gap-2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            {error}
+                        </div>
+                    ) : (
+                        <div className="text-xs text-slate-500">
+                            Keys are stored locally on this console.
+                        </div>
+                    )}
+                    <Button size="lg" onClick={onGenerate} disabled={isSubmitting} isLoading={isSubmitting} className="min-w-[200px]">
                         Generate Pack
                     </Button>
                 </div>

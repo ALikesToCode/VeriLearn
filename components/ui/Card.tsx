@@ -9,9 +9,9 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     ({ className = "", variant = "default", padding = "md", children, style, ...props }, ref) => {
 
         const variantClasses = {
-            default: "bg-slate-900 border border-white/10 shadow-xl",
+            default: "bg-slate-950/80 border border-teal-400/10 shadow-[0_12px_30px_rgba(2,5,13,0.6)]",
             glass: "glass-premium",
-            flat: "bg-slate-800/50 border border-white/5",
+            flat: "bg-slate-950/60 border border-white/10",
         };
 
         const paddingClasses = {

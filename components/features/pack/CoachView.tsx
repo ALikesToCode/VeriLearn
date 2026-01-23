@@ -50,7 +50,7 @@ export const CoachView: React.FC<CoachViewProps> = ({
                 <div className="flex items-center gap-2">
                     <label className="text-sm font-semibold text-slate-300">Mode</label>
                     <select
-                        className="rounded-lg border border-white/10 bg-slate-800 text-white px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+                        className="rounded-lg border border-white/10 bg-slate-800 text-white px-3 py-2 text-sm focus:ring-2 focus:ring-teal-400 outline-none"
                         value={mode}
                         onChange={(e) => setMode(e.target.value as "coach" | "viva" | "assist")}
                     >
@@ -65,7 +65,7 @@ export const CoachView: React.FC<CoachViewProps> = ({
                         checked={useLiveApi}
                         disabled={!liveReady || mode === "assist"}
                         onChange={(e) => setUseLiveApi(e.target.checked)}
-                        className="accent-amber-500 w-4 h-4"
+                        className="accent-teal-400 w-4 h-4"
                     />
                     <span>Use Gemini Live API (ephemeral token)</span>
                 </label>
@@ -75,7 +75,7 @@ export const CoachView: React.FC<CoachViewProps> = ({
                         checked={useBrowserUse}
                         disabled={!browserUseReady || mode !== "assist"}
                         onChange={(e) => setUseBrowserUse(e.target.checked)}
-                        className="accent-amber-500 w-4 h-4"
+                        className="accent-teal-400 w-4 h-4"
                     />
                     <span>Use Browser Use Cloud (Assist)</span>
                 </label>
@@ -101,8 +101,8 @@ export const CoachView: React.FC<CoachViewProps> = ({
                 {messages.length === 0 && (
                     <div className="text-center py-20 opacity-50">
                         <div className="text-4xl mb-4">💬</div>
-                        <h3 className="font-serif text-xl text-slate-300">I&apos;m your AI Coach</h3>
-                        <p className="text-slate-500">Ask me anything about your lectures.</p>
+                        <h3 className="font-serif text-xl text-slate-300">Mission Coach Online</h3>
+                        <p className="text-slate-500">Interrogate the lecture feed.</p>
                     </div>
                 )}
 
@@ -113,7 +113,7 @@ export const CoachView: React.FC<CoachViewProps> = ({
                             <div
                                 className={`max-w-[80%] rounded-2xl p-4 shadow-sm text-sm leading-relaxed
                         ${isUser
-                                        ? "bg-amber-600 text-white rounded-tr-none"
+                                        ? "bg-teal-500 text-slate-950 rounded-tr-none"
                                         : "bg-white/10 border border-white/10 text-slate-200 rounded-tl-none"
                                     }`}
                             >
@@ -137,7 +137,7 @@ export const CoachView: React.FC<CoachViewProps> = ({
             {/* Input Area */}
             <div className="p-4 bg-white/5 border-t border-white/10 flex gap-4">
                 <input
-                    className="flex-1 bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-amber-500 outline-none transition-all text-white placeholder-slate-500"
+                    className="flex-1 bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-teal-400 outline-none transition-all text-white placeholder-slate-500"
                     placeholder="Ask a question..."
                     value={input}
                     onChange={(e) => setInput(e.target.value)}

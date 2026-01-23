@@ -9,7 +9,12 @@ const config = {
     "./lib/**/*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
-    extend: {}
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        serif: ["var(--font-serif)"]
+      }
+    }
   },
   plugins: [typography, animate]
 };

@@ -10,8 +10,9 @@ import { ExamView } from "./pack/ExamView";
 import { StudySchedule } from "./pack/StudySchedule";
 import { CoachView } from "./pack/CoachView";
 import { EvidenceMap } from "./pack/EvidenceMap";
+import type { PackViewMode } from "../../lib/missionSteps";
 
-type ViewMode = "exam" | "schedule" | "coach" | "evidence";
+type ViewMode = PackViewMode;
 
 interface PackViewerProps {
     pack: Pack;
@@ -46,6 +47,8 @@ interface PackViewerProps {
     // Export Actions
     onDownloadPdf: () => void;
     onBack?: () => void;
+    view?: ViewMode;
+    onViewChange?: (view: ViewMode) => void;
 }
 
 export const PackViewer: React.FC<PackViewerProps> = ({
@@ -61,9 +64,13 @@ export const PackViewer: React.FC<PackViewerProps> = ({
     useLiveApi, setUseLiveApi, liveReady,
     useBrowserUse, setUseBrowserUse, browserUseReady,
     onDownloadPdf,
-    onBack
+    onBack,
+    view: controlledView,
+    onViewChange
 }) => {
-    const [view, setView] = useState<ViewMode>("schedule");
+    const [internalView, setInternalView] = useState<ViewMode>("schedule");
+    const view = controlledView ?? internalView;
+    const setView = onViewChange ?? setInternalView;
     const openExport = (path: string) => {
         if (typeof window === "undefined") return;
         window.open(path, "_blank");
@@ -81,19 +88,44 @@ export const PackViewer: React.FC<PackViewerProps> = ({
                     <Badge color="primary">{pack.blueprint.topics.length} Topics</Badge>
                 </div>
 
-                <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
-                    {(["schedule", "evidence", "exam", "coach"] as ViewMode[]).map((mode) => (
-                        <button
-                            key={mode}
-                            onClick={() => setView(mode)}
-                            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === mode
-                                ? "bg-slate-800 text-amber-500 shadow-sm border border-white/10"
-                                : "text-slate-400 hover:text-white hover:bg-white/10"
-                                }`}
-                        >
-                            {mode.charAt(0).toUpperCase() + mode.slice(1)}
-                        </button>
-                    ))}
+                <div className="flex flex-col gap-3">
+                    <div className="text-[11px] uppercase tracking-[0.35em] text-slate-500">
+                        Mission Review
+                    </div>
+                    <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
+                        {(["schedule", "evidence"] as ViewMode[]).map((mode) => (
+                            <button
+                                key={mode}
+                                onClick={() => setView(mode)}
+                                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === mode
+                                    ? "bg-slate-900 text-teal-200 shadow-sm border border-white/10"
+                                    : "text-slate-400 hover:text-white hover:bg-white/10"
+                                    }`}
+                            >
+                                {mode.charAt(0).toUpperCase() + mode.slice(1)}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="flex flex-col gap-3">
+                    <div className="text-[11px] uppercase tracking-[0.35em] text-slate-500">
+                        Training Deck
+                    </div>
+                    <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">
+                        {(["exam", "coach"] as ViewMode[]).map((mode) => (
+                            <button
+                                key={mode}
+                                onClick={() => setView(mode)}
+                                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === mode
+                                    ? "bg-slate-900 text-teal-200 shadow-sm border border-white/10"
+                                    : "text-slate-400 hover:text-white hover:bg-white/10"
+                                    }`}
+                            >
+                                {mode.charAt(0).toUpperCase() + mode.slice(1)}
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
                 <div className="flex flex-wrap gap-2">

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
 
-const sans = Space_Grotesk({
+const sans = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"]
+  weight: ["400", "500", "600"]
 });
 
-const serif = Instrument_Serif({
+const serif = Oxanium({
   subsets: ["latin"],
   variable: "--font-serif",
-  weight: ["400"]
+  weight: ["400", "500", "600", "700"]
 });
 
 export const metadata: Metadata = {

@@ -27,9 +27,9 @@ export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
 
             {/* Right Column: Timeline / Details */}
             <div className="md:col-span-2 space-y-6">
-                <Card className="bg-indigo-500/10 border-indigo-500/20">
-                    <h3 className="text-xl font-serif text-indigo-300 mb-2">Study Strategy</h3>
-                    <p className="text-indigo-200/80">
+                <Card className="bg-teal-500/10 border-teal-400/20">
+                    <h3 className="text-xl font-serif text-teal-200 mb-2">Study Strategy</h3>
+                    <p className="text-teal-100/80">
                         Focus on lower mastery topics first, then cycle back based on your schedule.
                         Use the Coach tab to drill weak areas before each session.
                     </p>
@@ -37,7 +37,7 @@ export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
 
                 <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                        <h4 className="font-bold text-white">Study Schedule</h4>
+                        <h4 className="font-bold text-white">Mission Timeline</h4>
                         {pack.examDate ? (
                             <span className="text-xs text-slate-400">
                                 Exam date: {pack.examDate}
@@ -47,7 +47,7 @@ export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
 
                     {!pack.examDate ? (
                         <div className="p-6 text-center text-slate-400 bg-white/5 rounded-xl border border-dashed border-white/10">
-                            Add an exam date when generating the pack to see a day-by-day schedule.
+                            Add an exam date to compute a day-by-day mission timeline.
                         </div>
                     ) : schedule.length === 0 ? (
                         <div className="p-6 text-center text-slate-400 bg-white/5 rounded-xl border border-dashed border-white/10">
@@ -72,10 +72,10 @@ export const StudySchedule: React.FC<StudyScheduleProps> = ({ pack }) => {
                                         <div className="flex flex-wrap gap-2">
                                             {day.checkpoints.map((checkpoint) => {
                                                 const tone = checkpoint.kind === "quiz"
-                                                    ? "bg-amber-500/15 text-amber-200 border-amber-500/30"
+                                                    ? "bg-amber-400/15 text-amber-200 border-amber-400/30"
                                                     : checkpoint.kind === "remediation"
                                                         ? "bg-rose-500/15 text-rose-200 border-rose-500/30"
-                                                        : "bg-indigo-500/15 text-indigo-200 border-indigo-500/30";
+                                                        : "bg-teal-400/15 text-teal-200 border-teal-400/30";
                                                 return (
                                                     <span
                                                         key={checkpoint.id}

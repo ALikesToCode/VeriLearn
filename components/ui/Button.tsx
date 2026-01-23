@@ -18,7 +18,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ...props
     }, ref) => {
 
-        const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer";
+        const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-teal-400/60 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer";
 
         const sizeStyles = {
             sm: "px-3 py-1.5 text-sm rounded-lg",
@@ -28,10 +28,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         };
 
         const variantStyles = {
-            primary: "bg-amber-500 text-slate-900 shadow-[0_4px_14px_0_rgba(245,158,11,0.39)] hover:bg-amber-400 hover:shadow-[0_6px_20px_rgba(245,158,11,0.23)] hover:-translate-y-0.5 active:translate-y-0",
-            secondary: "bg-slate-900/50 border border-white/10 text-slate-200 hover:bg-slate-800 hover:text-white hover:border-white/20",
-            ghost: "bg-transparent text-slate-400 hover:text-white hover:bg-white/5",
-            danger: "bg-red-500/10 text-red-500 hover:bg-red-500/20 hover:text-red-400",
+            primary: "bg-teal-400 text-slate-950 shadow-[0_0_24px_rgba(45,212,191,0.35)] hover:bg-teal-300 hover:shadow-[0_0_30px_rgba(45,212,191,0.5)] hover:-translate-y-0.5 active:translate-y-0",
+            secondary: "bg-slate-950/60 border border-teal-400/20 text-teal-100 hover:bg-slate-900/70 hover:text-white hover:border-teal-300/40",
+            ghost: "bg-transparent text-slate-400 hover:text-teal-100 hover:bg-white/5",
+            danger: "bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200 border border-red-500/20",
         };
 
         return (

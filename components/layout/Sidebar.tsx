@@ -26,22 +26,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const isActive = (tab: "create" | "library") => !pack && !job && dashboardTab === tab;
 
     return (
-        <aside className="w-72 border-r border-white/5 bg-slate-950/80 backdrop-blur-xl flex flex-col z-50 transition-all duration-300 h-full">
+        <aside className="w-64 border-r border-white/5 bg-slate-950/80 backdrop-blur-xl flex flex-col z-50 transition-all duration-300 h-full">
 
             {/* Header / Logo */}
-            <div className="p-8 pb-10">
+            <div className="px-6 pt-6 pb-8">
                 <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-900 font-bold font-serif shadow-lg shadow-amber-500/20">
+                    <div className="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-slate-900 font-bold font-serif shadow-lg shadow-amber-500/20">
                         V
                     </div>
-                    <h1 className="text-2xl font-serif text-white tracking-tight">
+                    <h1 className="text-xl font-serif text-white tracking-tight">
                         VeriLearn
                     </h1>
                 </div>
             </div>
 
             {/* Navigation */}
-            <nav className="flex-1 px-4 space-y-3">
+            <nav className="flex-1 px-4 space-y-2">
 
                 {/* Create Pack Button */}
                 <button
@@ -50,9 +50,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         setJob(null);
                         setDashboardTab("create");
                     }}
-                    className={`w-full text-left px-5 py-4 rounded-2xl transition-all duration-200 font-medium flex items-center gap-4 relative overflow-hidden group
+                    className={`w-full text-left px-4 py-3 rounded-2xl transition-all duration-200 font-medium flex items-center gap-4 relative overflow-hidden group
                         ${isActive("create")
-                            ? "bg-slate-800 text-amber-400 border border-amber-500/20 shadow-[0_0_20px_-5px_rgba(251,191,36,0.1)]"
+                            ? "bg-slate-800/70 text-amber-400 border border-amber-500/20"
                             : "text-slate-400 hover:text-white hover:bg-white/5 border border-transparent"
                         }`}
                 >
@@ -72,9 +72,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         setDashboardTab("library");
                         loadPacks();
                     }}
-                    className={`w-full text-left px-5 py-4 rounded-2xl transition-all duration-200 font-medium flex items-center gap-4 relative overflow-hidden group
+                    className={`w-full text-left px-4 py-3 rounded-2xl transition-all duration-200 font-medium flex items-center gap-4 relative overflow-hidden group
                         ${isActive("library")
-                            ? "bg-slate-800 text-amber-400 border border-amber-500/20 shadow-[0_0_20px_-5px_rgba(251,191,36,0.1)]"
+                            ? "bg-slate-800/70 text-amber-400 border border-amber-500/20"
                             : "text-slate-400 hover:text-white hover:bg-white/5 border border-transparent"
                         }`}
                 >
@@ -89,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </nav>
 
             {/* Footer / Status */}
-            <div className="p-6 mt-auto">
+            <div className="px-5 pb-6 mt-auto">
                 <div className={`p-4 rounded-xl border ${geminiApiKey ? "bg-emerald-500/10 border-emerald-500/20" : "bg-slate-800/50 border-white/5"} flex items-center gap-3 transition-colors`}>
                     <div className={`w-2.5 h-2.5 rounded-full ${geminiApiKey ? "bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.6)]" : "bg-slate-600"}`} />
                     <div className="flex flex-col">

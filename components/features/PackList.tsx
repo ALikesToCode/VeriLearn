@@ -27,9 +27,9 @@ export const PackList: React.FC<PackListProps> = ({
     <Card variant="flat" className="w-full max-w-4xl mx-auto">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="text-lg font-semibold text-slate-100">Saved Packs</h3>
+          <h3 className="text-lg font-semibold text-slate-100">Archive Bay</h3>
           <p className="text-sm text-slate-400">
-            Resume previous exam packs or share them with classmates.
+            Resume previous missions or export them for your crew.
           </p>
         </div>
         <Button
@@ -43,15 +43,15 @@ export const PackList: React.FC<PackListProps> = ({
       </div>
 
       {packs.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 p-6 text-center text-sm text-slate-400">
-          {isLoading ? "Loading saved packs..." : "No saved packs yet. Generate one to see it here."}
+        <div className="mt-6 rounded-xl border border-dashed border-slate-700/60 bg-slate-950/40 p-6 text-center text-sm text-slate-400">
+          {isLoading ? "Loading archived missions..." : "No saved missions yet. Generate one to see it here."}
         </div>
       ) : (
         <div className="mt-6 grid gap-3">
           {packs.map((pack) => (
             <div
               key={pack.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-700/60 bg-slate-900/40 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/40 px-4 py-3"
             >
               <div className="min-w-[220px]">
                 <div className="text-base font-semibold text-slate-100">

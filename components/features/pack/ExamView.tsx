@@ -33,15 +33,15 @@ export const ExamView: React.FC<ExamViewProps> = ({
     if (!started) {
         return (
             <Card className="flex flex-col items-center justify-center py-20 gap-6 text-center glass border-white/10">
-                <div className="w-24 h-24 bg-amber-500/10 rounded-full flex items-center justify-center mb-4">
+                <div className="w-24 h-24 bg-teal-400/10 rounded-full flex items-center justify-center mb-4">
                     <span className="text-4xl">📝</span>
                 </div>
-                <h3 className="text-2xl font-serif text-white">Ready to test your knowledge?</h3>
+                <h3 className="text-2xl font-serif text-white">Ready to run the drill?</h3>
                 <p className="text-slate-400 max-w-md">
                     You have {pack.exam.sections.length} sections covering {pack.questions.length} questions.
                     The estimated time is {pack.exam.totalTimeMinutes} minutes.
                 </p>
-                <Button size="lg" onClick={onStart}>Start Mock Exam</Button>
+                <Button size="lg" onClick={onStart}>Begin Drill</Button>
             </Card>
         );
     }
@@ -54,7 +54,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
 
             {/* Sticky Timer */}
             <div className="sticky top-24 z-30 flex justify-center pointer-events-none">
-                <div className="bg-amber-400 text-slate-900 px-6 py-2 rounded-full shadow-lg font-mono font-bold text-lg pointer-events-auto border-2 border-slate-900">
+                <div className="bg-teal-300 text-slate-950 px-6 py-2 rounded-full shadow-lg font-mono font-bold text-lg pointer-events-auto border-2 border-slate-900">
                     {formatTime(timeLeft)}
                 </div>
             </div>
@@ -69,7 +69,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                         <Card key={q.id} variant="glass" className={`transition-all duration-300 border-white/5 ${result ? (isCorrect ? "border-green-500/30 bg-green-500/10" : "border-red-500/30 bg-red-500/10") : ""}`}>
                             <div className="flex justify-between items-start gap-4 mb-4">
                                 <div className="flex gap-3">
-                                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-amber-500 text-sm">
+                                    <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-teal-300 text-sm">
                                         {idx + 1}
                                     </span>
                                     <div className="prose prose-invert max-w-none">
@@ -87,8 +87,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
                                 {q.options?.map((opt, optIdx) => (
                                     <label
                                         key={opt.id}
-                                        className={`flex items-center gap-3 p-4 rounded-xl border border-white/5 cursor-pointer transition-all hover:bg-white/5
-                                    ${currentAnswer === opt.id ? "ring-2 ring-amber-500 bg-amber-500/10 border-amber-500" : ""}
+                                    className={`flex items-center gap-3 p-4 rounded-xl border border-white/5 cursor-pointer transition-all hover:bg-white/5
+                                    ${currentAnswer === opt.id ? "ring-2 ring-teal-400 bg-teal-400/10 border-teal-400" : ""}
                                     ${result && q.answer === opt.id ? "bg-green-500/20 border-green-500/50" : ""}
                                     ${result && currentAnswer === opt.id && !isCorrect ? "bg-red-500/20 border-red-500/50" : ""}
                                 `}
@@ -100,7 +100,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                                             checked={currentAnswer === opt.id}
                                             onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })}
                                             disabled={!!result}
-                                            className="accent-amber-500 w-4 h-4"
+                                            className="accent-teal-400 w-4 h-4"
                                         />
                                         <span className="text-slate-300">{opt.text}</span>
                                     </label>

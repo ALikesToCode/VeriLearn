@@ -69,7 +69,7 @@ export const EvidenceMap: React.FC<EvidenceMapProps> = ({ notes }) => {
   if (!notes.length) {
     return (
       <Card className="bg-white/5 border-white/10 p-6 text-center text-slate-400">
-        No evidence map available yet. Generate a pack to see anchored claims and visuals.
+        No evidence map yet. Generate a pack to surface anchored claims and visuals.
       </Card>
     );
   }
@@ -103,7 +103,7 @@ export const EvidenceMap: React.FC<EvidenceMapProps> = ({ notes }) => {
                       key={entry.id}
                       type="button"
                       onClick={() => handleJump(entry.id)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-left transition hover:border-amber-500/40 hover:bg-white/10"
+                      className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-left transition hover:border-teal-400/50 hover:bg-white/10"
                     >
                       <div className="flex items-center justify-between text-xs text-slate-400">
                         <span>{entry.timestamp}</span>
@@ -130,7 +130,7 @@ export const EvidenceMap: React.FC<EvidenceMapProps> = ({ notes }) => {
                     className="rounded-2xl border border-white/10 bg-slate-950/30 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h4 className="text-lg font-semibold text-amber-300">{item.sectionHeading}</h4>
+                      <h4 className="text-lg font-semibold text-teal-200">{item.sectionHeading}</h4>
                       <Badge color={item.verification === "supported" ? "success" : "warning"}>
                         {item.verification === "supported" ? "Supported" : "Needs Review"}
                       </Badge>
