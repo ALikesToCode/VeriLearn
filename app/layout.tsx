@@ -26,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body className="app-body">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
