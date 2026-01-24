@@ -58,6 +58,23 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  .hero-scale {
+    --hero-h1-size: clamp(2.4rem, 6vw + 1vh, 6rem);
+    --hero-body-size: clamp(0.95rem, 1.1vw + 0.4vh, 1.1rem);
+    --hero-cta-text: clamp(0.75rem, 1vw + 0.3vh, 1rem);
+    --hero-cta-height: clamp(2.6rem, 3vw + 0.8vh, 3.5rem);
+    --hero-cta-x: clamp(1.5rem, 2.4vw, 2.75rem);
+    --hero-cta-y: clamp(0.6rem, 1.1vw, 0.9rem);
+    --hero-cta-gap: clamp(0.6rem, 1.4vw, 1rem);
+    --hero-section-pad: clamp(2.5rem, 7vh, 6rem);
+    --hero-grid-gap: clamp(2rem, 4.5vw, 3rem);
+    --hero-stack-gap: clamp(1.5rem, 3vw, 2.5rem);
+    --hero-tag-size: clamp(0.55rem, 0.7vw + 0.2vh, 0.75rem);
+    --hero-tag-gap: clamp(0.5rem, 1.2vw, 0.9rem);
+    --hero-pill-x: clamp(0.85rem, 1.4vw, 1.1rem);
+    --hero-pill-y: clamp(0.6rem, 1vw, 0.8rem);
+  }
+
   /* Typography defaults */
   h1,
   h2,
