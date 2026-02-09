@@ -16,7 +16,10 @@ const serif = Oxanium({
 
 export const metadata: Metadata = {
   title: "VeriLearn Exam Pack",
-  description: "Evidence-backed exam prep from lecture playlists."
+  description: "Evidence-backed exam prep from lecture playlists.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({

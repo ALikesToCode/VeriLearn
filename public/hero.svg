@@ -1,0 +1,48 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#02050d"/>
+  
+  <!-- Grid Background -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2dd4bf" stroke-width="0.5" opacity="0.1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 400) rotate(90) scale(400)">
+      <stop stop-color="#2dd4bf" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#02050d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+
+  <!-- Dashboard Elements -->
+  <!-- Left Panel -->
+  <rect x="50" y="100" width="300" height="500" rx="10" fill="#071423" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.3"/>
+  <rect x="70" y="130" width="260" height="20" rx="5" fill="#2dd4bf" opacity="0.5"/>
+  <rect x="70" y="170" width="200" height="10" rx="5" fill="#fbbf24" opacity="0.3"/>
+  <rect x="70" y="200" width="150" height="10" rx="5" fill="#fbbf24" opacity="0.3"/>
+  
+  <!-- Center Main Viz -->
+  <rect x="400" y="100" width="750" height="500" rx="10" fill="#071423" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.3"/>
+  <circle cx="775" cy="350" r="100" stroke="#fbbf24" stroke-width="4" opacity="0.8"/>
+  <circle cx="775" cy="350" r="150" stroke="#2dd4bf" stroke-width="2" opacity="0.4" stroke-dasharray="10 10"/>
+  <circle cx="775" cy="350" r="50" fill="#fbbf24" opacity="0.2"/>
+  
+  <!-- Data Points -->
+  <circle cx="775" cy="250" r="10" fill="#2dd4bf"/>
+  <circle cx="875" cy="350" r="10" fill="#2dd4bf"/>
+  <circle cx="775" cy="450" r="10" fill="#2dd4bf"/>
+  <circle cx="675" cy="350" r="10" fill="#2dd4bf"/>
+  
+  <!-- Connecting Lines -->
+  <line x1="775" y1="250" x2="775" y2="450" stroke="#2dd4bf" stroke-width="2" opacity="0.5"/>
+  <line x1="675" y1="350" x2="875" y2="350" stroke="#2dd4bf" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Text Placeholder -->
+  <text x="700" y="650" font-family="monospace" font-size="24" fill="#fbbf24" opacity="0.8">SYSTEM_READY</text>
+
+  <!-- Bottom Bar -->
+  <rect x="50" y="650" width="1100" height="100" rx="10" fill="#0d1d32" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.2"/>
+  <rect x="80" y="680" width="1040" height="40" rx="5" fill="#fbbf24" opacity="0.1"/>
+  <rect x="80" y="680" width="600" height="40" rx="5" fill="#fbbf24" opacity="0.6"/>
+
+</svg>
